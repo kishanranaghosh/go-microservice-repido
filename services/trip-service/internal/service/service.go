@@ -17,8 +17,15 @@ func NewService(repo domain.TripRepository) *service {
 	}
 }
 
-func (s *service) CreateTrip(ctx context.Context, trip domain.TripModel) (*domain.TripModel, error) {
-	return s.repo.CreateTrip(ctx, trip)
+func (s *service) CreateTrip(ctx context.Context, fare domain.RiderFareModel) (*domain.TripModel, error) {
+	t := &domain.TripModel{
+		ID:        primitive.NewObjectID(),
+		UserID:    fare.UserID,
+		Status:    "created",
+		RiderFare: fare,
+	}
+
+	return s.repo.CreateTrip(ctx, *t)
 }
 
 func (s *service) GetTripByID(ctx context.Context, id primitive.ObjectID) (*domain.TripModel, error) {
