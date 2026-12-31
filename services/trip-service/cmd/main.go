@@ -11,7 +11,7 @@ import (
 
 func main() {
 	// The main function is intentionally left empty as the service is designed to be used as a library.
-	log.Println("Trip service is running...")
+	log.Println("Trip service is running...🏃")
 	ctx := context.Background()
 	inmemRepo := repository.NewInMemoryTripRepository()
 	svc := service.NewService(inmemRepo)
