@@ -22,7 +22,7 @@ func (s *service) CreateTrip(ctx context.Context, fare domain.RiderFareModel) (*
 		ID:        primitive.NewObjectID(),
 		UserID:    fare.UserID,
 		Status:    "created",
-		RiderFare: fare,
+		RiderFare: &fare,
 	}
 
 	return s.repo.CreateTrip(ctx, *t)

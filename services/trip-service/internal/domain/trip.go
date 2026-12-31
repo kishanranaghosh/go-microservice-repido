@@ -10,7 +10,7 @@ type TripModel struct {
 	ID        primitive.ObjectID
 	UserID    string         `json:"user_id"`
 	Status    string         `json:"status"`
-	RiderFare RiderFareModel `json:"rider_fare"`
+	RiderFare *RiderFareModel `json:"rider_fare"`
 }
 
 type TripRepository interface {
