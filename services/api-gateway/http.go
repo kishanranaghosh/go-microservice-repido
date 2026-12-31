@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"ride-sharing/shared/contracts"
 	"ride-sharing/shared/types"
 )
 
@@ -25,7 +26,10 @@ func handleTripPreview(w http.ResponseWriter, r *http.Request) {
 
 	w.WriteHeader(http.StatusOK)
 	w.Header().Set("Content-Type", "application/json")
-	err := writeJSONResponse(w, http.StatusOK, map[string]string{"message": "Trip preview request received"})
+	res := contracts.APIResponse{
+		Data: map[string]string{"message": "Trip preview request received"},
+	}
+	err := writeJSONResponse(w, http.StatusOK, res)
 	if err != nil {
 		log.Printf("Failed to write JSON response: %v", err)
 		http.Error(w, "Failed to write JSON response", http.StatusInternalServerError)
